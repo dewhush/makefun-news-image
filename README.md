@@ -1,3 +1,9 @@
+[![make.fun](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129)
+[![rank](https://make.fun/badge/news-image-20261129/dewhush/makefun-news-image/rank.svg)](https://make.fun/bounty/news-image-20261129)
+[![reward](https://make.fun/badge/news-image-20261129/dewhush/makefun-news-image/reward.svg)](https://make.fun/bounty/news-image-20261129)
+
+Entry for the make.fun bounty: https://make.fun/bounty/news-image-20261129
+
 # World in One Image — make.fun bounty entry
 
 Entry for the make.fun bounty **"Sum up 29 November's world news in one image"**
