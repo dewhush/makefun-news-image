@@ -53,55 +53,40 @@ HERO = {
     "region": "SPAIN",
     "category": "POLITICS",
     "headline": "Spain PM Sanchez concedes defeat as right bloc wins",
-    "caption": "Right-wing bloc projected 178 seats; Sanchez out after 8 years in power. (BBC)",
+    "caption": "Right bloc wins 178 seats; Sanchez out after 8 years (BBC)",
 }
 
 NEWS_ITEMS = [
     {"region": "SWITZERLAND", "category": "POLITICS", "headline": "Swiss voters ease arms export rules", "caption": "54.3% back War Materiel Act change in referendum."},
-    {"region": "UK", "category": "POLITICS", "headline": "Labour plans 1.6bn-pound streaming levy for BBC", "caption": "Telegraph: levy on streamers to fund the BBC."},
-    {"region": "UK", "category": "TECHNOLOGY", "headline": "Minister warns of more cyberattacks after govt hack", "caption": "Expect more frequent attacks, minister says."},
-    {"region": "UK", "category": "POLITICS", "headline": "Man charged over murder of girl, 16, in London", "caption": "Guardian: charge over Newham killing of teenager."},
-    {"region": "UK", "category": "ECONOMY", "headline": "Chancellor urges households to lock in energy bills", "caption": "Times: fix bills before prices soar this winter."},
-    {"region": "ALBANIA", "category": "POLITICS", "headline": "Violent protests rock Albania", "caption": "Clashes reported as unrest spreads."},
-    {"region": "FRANCE", "category": "ECONOMY", "headline": "France credit outlook cut", "caption": "Outlook lowered amid fiscal worries."},
-    {"region": "UK", "category": "CULTURE", "headline": "Harry Styles fan hurt in balcony fall at concert", "caption": "BBC: fan injured after fall from balcony."},
-    {"region": "ISRAEL", "category": "POLITICS", "headline": "Netanyahu-Eisenkot unity talks end without deal", "caption": "AP: unity government prospect fizzles after meeting."},
-    {"region": "SAUDI ARABIA", "category": "CONFLICT", "headline": "Pakistan sends troops to Saudi under defense pact", "caption": "AP: deployment after Houthi attacks on kingdom."},
-    {"region": "GULF", "category": "CONFLICT", "headline": "US destroys IRGC sea drone mining Hormuz strait", "caption": "Drone was laying mines in shipping lane."},
-    {"region": "GAZA", "category": "CONFLICT", "headline": "Israel approves intl force to disarm Hamas", "caption": "Security cabinet backs initial deployment to Gaza."},
-    {"region": "IRAN", "category": "CONFLICT", "headline": "Iran says US drone hit fishing boat; one missing", "caption": "Reuters: boat struck off Sirik; two rescued."},
-    {"region": "GULF", "category": "CONFLICT", "headline": "Tanker ablaze in Hormuz after striking naval mine", "caption": "Al Jazeera: tanker caught fire east of strait."},
-    {"region": "US", "category": "POLITICS", "headline": "Congress faces Dec 11 government funding deadline", "caption": "Lawmakers must pass funding to avert lapse."},
-    {"region": "US", "category": "CLIMATE", "headline": "Storms snarl Thanksgiving travel; 4,300 delays", "caption": "AP: 3M+ screenings expected Sunday."},
-    {"region": "US", "category": "DISASTER", "headline": "5.0 quake off Los Angeles; 90+ aftershocks", "caption": "Mainshock offshore near Manhattan Beach."},
+    {"region": "UK", "category": "POLITICS", "headline": "Labour plans 1.6bn-pound BBC levy", "caption": "Telegraph: levy on streamers to fund the BBC."},
+    {"region": "UK", "category": "POLITICS", "headline": "Man charged over murder of girl, 16", "caption": "Guardian: charge over Newham killing of teenager."},
+    {"region": "UK", "category": "ECONOMY", "headline": "Chancellor urges lock-in on energy bills", "caption": "Times: fix bills before prices soar this winter."},
+    {"region": "UK", "category": "CULTURE", "headline": "Harry Styles fan hurt in balcony fall", "caption": "BBC: fan injured after fall from balcony."},
+    {"region": "ISRAEL", "category": "POLITICS", "headline": "Netanyahu unity talks end without deal", "caption": "AP: unity government prospect fizzles after meeting."},
+    {"region": "SAUDI ARABIA", "category": "CONFLICT", "headline": "Pakistan sends troops to Saudi Arabia", "caption": "AP: deployment after Houthi attacks on kingdom."},
+    {"region": "GULF", "category": "CONFLICT", "headline": "US destroys IRGC sea drone in Hormuz", "caption": "Drone was laying mines in shipping lane."},
+    {"region": "GAZA", "category": "CONFLICT", "headline": "Israel approves force to disarm Hamas", "caption": "Security cabinet backs initial deployment to Gaza."},
+    {"region": "IRAN", "category": "CONFLICT", "headline": "Iran: US drone hit fishing boat", "caption": "Reuters: boat struck off Sirik; two rescued, one missing."},
+    {"region": "GULF", "category": "CONFLICT", "headline": "Tanker ablaze in Hormuz mine strike", "caption": "Al Jazeera: tanker caught fire east of strait."},
+    {"region": "US", "category": "POLITICS", "headline": "Congress faces Dec 11 funding deadline", "caption": "Lawmakers must pass funding to avert lapse."},
+    {"region": "US", "category": "CLIMATE", "headline": "Storms snarl Thanksgiving travel", "caption": "AP: 4,300 delays; 3M+ screenings expected Sunday."},
+    {"region": "US", "category": "DISASTER", "headline": "5.0 quake off Los Angeles", "caption": "90+ aftershocks after offshore mainshock."},
     {"region": "US", "category": "ECONOMY", "headline": "Black Friday online sales hit $13.1B", "caption": "Cyber Monday forecast a record $15.1B."},
-    {"region": "US", "category": "TECHNOLOGY", "headline": "Congress to press Nvidia CEO on China AI chips", "caption": "Huang faces panels over chips reaching China."},
-    {"region": "US", "category": "ECONOMY", "headline": "Trump family crypto token loses half its value", "caption": "Flagship token sinks amid backer attacks."},
-    {"region": "US", "category": "CULTURE", "headline": "Hunger Games tops Thanksgiving box office", "caption": "Sunrise on the Reaping leads with $56.8M."},
-    {"region": "US", "category": "CULTURE", "headline": "Mike Love, Beach Boys founder, dies at 85", "caption": "Co-founded the Beach Boys in 1961."},
-    {"region": "CANADA", "category": "POLITICS", "headline": "Canada ends remote border permits", "caption": "Remote border crossing permits scrapped."},
+    {"region": "US", "category": "TECHNOLOGY", "headline": "Congress to press Nvidia CEO on chips", "caption": "Huang faces panels over chips reaching China."},
+    {"region": "US", "category": "ECONOMY", "headline": "Trump crypto token loses half its value", "caption": "Flagship token sinks amid backer attacks."},
+    {"region": "US", "category": "CULTURE", "headline": "Hunger Games tops box office", "caption": "Sunrise on the Reaping leads with $56.8M."},
+    {"region": "US", "category": "CULTURE", "headline": "Mike Love of Beach Boys dies at 85", "caption": "Co-founded the Beach Boys in 1961."},
     {"region": "ECUADOR", "category": "CLIMATE", "headline": "El Nino floods swamp Ecuador and Peru", "caption": "34 dead in Ecuador since August; rivers burst."},
-    {"region": "FALKLANDS", "category": "POLITICS", "headline": "Tribunal rejects Argentina bid to halt oil project", "caption": "Sea Lion project off Falklands can proceed."},
-    {"region": "PERU", "category": "DISASTER", "headline": "Helicopter crash in Peru", "caption": "Reported Sunday; details emerging."},
-    {"region": "VENEZUELA", "category": "POLITICS", "headline": "Venezuela repeals opposition ban", "caption": "Ban on opposition figures lifted."},
-    {"region": "DR CONGO", "category": "HEALTH", "headline": "Ebola deaths pass 6,000 in DR Congo outbreak", "caption": "6,025 dead, 12,254 infections confirmed."},
-    {"region": "UGANDA", "category": "HEALTH", "headline": "Ebola mRNA vaccine trial in Uganda", "caption": "Trial under way as region battles outbreaks."},
-    {"region": "KENYA", "category": "POLITICS", "headline": "Cult leader convicted over 123 deaths in Kenya", "caption": "Conviction over mass deaths in cult case."},
-    {"region": "GUINEA-BISSAU", "category": "POLITICS", "headline": "Election delays in Guinea-Bissau", "caption": "Vote pushed back amid political tension."},
-    {"region": "SOUTH AFRICA", "category": "POLITICS", "headline": "Johannesburg elects new mayor", "caption": "Mayoral result declared in Joburg."},
-    {"region": "PAKISTAN", "category": "SPACE", "headline": "First Pakistan astronaut returns from China station", "caption": "Zeeshan Ali back after stay on Tiangong."},
-    {"region": "TAIWAN", "category": "POLITICS", "headline": "Ruling party gains in Taiwan local elections", "caption": "DPP wins 10 of 22 races; Beijing insists on reunification."},
-    {"region": "PHILIPPINES", "category": "POLITICS", "headline": "Families seek justice as Duterte ICC trial opens", "caption": "Ex-president faces crimes-against-humanity trial."},
-    {"region": "PAKISTAN", "category": "DISASTER", "headline": "Karachi building collapse", "caption": "Building collapse reported in Karachi."},
-    {"region": "INDIA", "category": "TECHNOLOGY", "headline": "Police use water cannons at Meta office protest", "caption": "Protesters dispersed outside Meta office."},
-    {"region": "AUSTRALIA", "category": "ECONOMY", "headline": "ASX closes higher as miners and tech rally", "caption": "AI optimism lifts Australian shares."},
-    {"region": "AUSTRALIA", "category": "POLITICS", "headline": "Victorian Coalition landslide in state vote", "caption": "Coalition sweeps Victorian election."},
-    {"region": "NEW ZEALAND", "category": "POLITICS", "headline": "Coalition talks under way in New Zealand", "caption": "Parties negotiate after election result."},
-    {"region": "ENERGY", "category": "ECONOMY", "headline": "OPEC+ delays production capacity decision", "caption": "Members put off contentious capacity call."},
-    {"region": "ANTARCTICA", "category": "CLIMATE", "headline": "Record low Antarctic sea ice", "caption": "Sea ice at record low, scientists report."},
-    {"region": "TECH", "category": "TECHNOLOGY", "headline": "iPod Nano finally runs iOS in unofficial project", "caption": "7th-gen Nano runs iOS and classic apps."},
-    {"region": "GAMING", "category": "CULTURE", "headline": "GTA 6 praised for fidelity as game design", "caption": "Eurogamer hails visual beauty and scale."},
-    {"region": "ENGLAND", "category": "SPORT", "headline": "Man City denied by VAR in draw at Arsenal", "caption": "Sky: shocking handball call in thriller."},
+    {"region": "FALKLANDS", "category": "POLITICS", "headline": "Tribunal rejects bid to halt oil project", "caption": "Sea Lion project off Falklands can proceed."},
+    {"region": "DR CONGO", "category": "HEALTH", "headline": "Ebola deaths pass 6,000 in DR Congo", "caption": "6,025 dead, 12,254 infections confirmed."},
+    {"region": "PAKISTAN", "category": "SPACE", "headline": "Pakistan astronaut returns from space", "caption": "Zeeshan Ali back after stay on Tiangong station."},
+    {"region": "TAIWAN", "category": "POLITICS", "headline": "Ruling party gains in Taiwan vote", "caption": "DPP wins 10 of 22 races; Beijing insists on reunification."},
+    {"region": "PHILIPPINES", "category": "POLITICS", "headline": "Duterte ICC trial opens in The Hague", "caption": "Ex-president faces crimes-against-humanity trial."},
+    {"region": "AUSTRALIA", "category": "ECONOMY", "headline": "ASX closes higher on miners, tech", "caption": "AI optimism lifts Australian shares."},
+    {"region": "ENERGY", "category": "ECONOMY", "headline": "OPEC+ delays capacity decision", "caption": "Members put off contentious capacity call."},
+    {"region": "TECH", "category": "TECHNOLOGY", "headline": "iPod Nano finally runs iOS", "caption": "7th-gen Nano runs iOS and classic apps."},
+    {"region": "GAMING", "category": "CULTURE", "headline": "GTA 6 praised for visual fidelity", "caption": "Eurogamer hails visual beauty and scale."},
+    {"region": "ENGLAND", "category": "SPORT", "headline": "Man City denied by VAR at Arsenal", "caption": "Sky: shocking handball call in thriller."},
 ]
 
 # =====================================================================
@@ -516,10 +501,10 @@ def render():
     draw_text(cv, WIDTH - margin - text_width(edition, 3), 30, edition, 3, WHITE)
 
     # --- masthead ----------------------------------------------------
-    y = 66
-    draw_text_centered(cv, WIDTH // 2, y, MASTHEAD, 6, WHITE, bold=True)
-    y += GLYPH_H * 6 + 12
-    subtitle = "46 STORIES - 32 REGIONS - ONE DAY OF WORLD NEWS"
+    y = 74
+    draw_text_centered(cv, WIDTH // 2, y, MASTHEAD, 7, WHITE, bold=True)
+    y += GLYPH_H * 7 + 14
+    subtitle = "31 STORIES - 20 REGIONS - ONE DAY OF WORLD NEWS"
     sub_scale = 3
     sub_w = text_width(subtitle, sub_scale)
     rule_y = y + (GLYPH_H * sub_scale) // 2
@@ -530,7 +515,7 @@ def render():
     y += GLYPH_H * sub_scale + 18
 
     # --- hero top story (full width) ---------------------------------
-    hero_h = 132
+    hero_h = 188
     accent = CATEGORY_COLORS.get(HERO["category"].upper(), DEFAULT_ACCENT)
     cv.rounded_rect(margin + 6, y + 8, WIDTH - 2 * margin, hero_h, 16, (8, 14, 30))
     cv.rounded_rect(margin, y, WIDTH - 2 * margin, hero_h, 16, CARD_BG)
@@ -538,23 +523,23 @@ def render():
     cv.fill_circle(margin + 16, y + 9, 9, accent)
     cv.fill_circle(WIDTH - margin - 16, y + 9, 9, accent)
     hx = margin + 26
-    hy = y + 24
+    hy = y + 26
     tag = "TOP STORY - " + HERO["region"] + " - 29 NOV"
-    pill_w = text_width(tag, 2) + 26
-    cv.rounded_rect(hx, hy, pill_w, 30, 15, RED)
-    draw_text(cv, hx + 13, hy + (30 - GLYPH_H * 2) // 2, tag, 2, WHITE, bold=True)
+    pill_w = text_width(tag, 3) + 30
+    cv.rounded_rect(hx, hy, pill_w, 42, 21, RED)
+    draw_text(cv, hx + 15, hy + (42 - GLYPH_H * 3) // 2, tag, 3, WHITE, bold=True)
     icon_fn = ICONS.get(HERO["category"].upper(), icon_globe)
-    icon_fn(cv, WIDTH - margin - 26 - 56, hy - 8, 56, accent)
-    hy += 42
-    hy = draw_wrapped(cv, hx, hy, HERO["headline"], 3, INK,
-                      WIDTH - 2 * margin - 52, line_gap=5, bold=True, max_lines=2)
-    hy += 4
-    draw_wrapped(cv, hx, hy, HERO["caption"], 2, MUTED,
+    icon_fn(cv, WIDTH - margin - 26 - 64, hy - 10, 64, accent)
+    hy += 56
+    hy = draw_wrapped(cv, hx, hy, HERO["headline"], 4, INK,
+                      WIDTH - 2 * margin - 52, line_gap=6, bold=True, max_lines=2)
+    hy += 6
+    draw_wrapped(cv, hx, hy, HERO["caption"], 3, MUTED,
                  WIDTH - 2 * margin - 52, line_gap=5, max_lines=1)
     y += hero_h + 16
 
-    # --- story grid: 3 columns x 15 rows ------------------------------
-    cols, rows = 3, 15
+    # --- story grid: 3 columns x 10 rows ------------------------------
+    cols, rows = 3, 10
     gap = 12
     grid_top = y
     grid_bottom = HEIGHT - 110
@@ -577,34 +562,36 @@ def render():
         pad = 12
         inner_x = cx0 + pad
         inner_w = card_w - 2 * pad
-        ty = cy0 + 10
+        ty = cy0 + 12
 
-        # region + category tag (scale 1), icon top-right
+        # region + category tag (scale 2), icon top-right
         tag = item["region"] + " - " + cat
-        draw_text(cv, inner_x, ty, tag, 1, accent, bold=True)
+        draw_text(cv, inner_x, ty, tag, 2, accent, bold=True)
         icon_fn = ICONS.get(cat, icon_globe)
-        icon_fn(cv, cx0 + card_w - pad - 22, ty - 3, 22, accent)
-        ty += GLYPH_H + 4
+        icon_fn(cv, cx0 + card_w - pad - 26, ty - 4, 26, accent)
+        ty += GLYPH_H * 2 + 5
 
-        # headline (bold scale 2, up to 2 lines)
-        ty = draw_wrapped(cv, inner_x, ty, item["headline"], 2, INK,
-                          inner_w, line_gap=2, bold=True, max_lines=2)
-        ty += 2
+        # headline (bold scale 3, up to 2 lines)
+        ty = draw_wrapped(cv, inner_x, ty, item["headline"], 3, INK,
+                          inner_w, line_gap=3, bold=True, max_lines=2)
+        ty += 3
         # caption (scale 1, up to 2 lines)
         draw_wrapped(cv, inner_x, ty, item["caption"], 1, MUTED,
-                     inner_w, line_gap=2, max_lines=1)
+                     inner_w, line_gap=2, max_lines=2)
 
     # --- ticker bar ---------------------------------------------------
     ticker_y = HEIGHT - 96
     cv.fill_rect(0, ticker_y, WIDTH, 46, RED)
     label = "29 NOV 2026"
-    cv.fill_rect(margin - 10, ticker_y + 7, text_width(label, 3) + 24, 32, WHITE)
-    draw_text(cv, margin + 2, ticker_y + 7 + (32 - GLYPH_H * 3) // 2, label, 3, RED, bold=True)
-    tick_x = margin + text_width(label, 3) + 40
+    cv.fill_rect(margin - 10, ticker_y + 4, text_width(label, 4) + 24, 38, WHITE)
+    draw_text(cv, margin + 2, ticker_y + 4 + (38 - GLYPH_H * 4) // 2, label, 4, RED, bold=True)
+    tick_x = margin + text_width(label, 4) + 40
     tick_scale = 2
     tick_text = "SPAIN ELECTION - EBOLA IN CONGO - LA QUAKE - BLACK FRIDAY $13.1B - PAKISTAN TROOPS TO SAUDI - NVIDIA HEARINGS"
     while text_width(tick_text, tick_scale) > WIDTH - tick_x - margin and len(tick_text) > 4:
         tick_text = tick_text[:-4]
+    if " " in tick_text:
+        tick_text = tick_text.rsplit(" ", 1)[0]
     draw_text(cv, tick_x, ticker_y + (46 - GLYPH_H * tick_scale) // 2, tick_text, tick_scale, WHITE)
 
     # --- footer -------------------------------------------------------
