@@ -2,12 +2,16 @@
 """
 World in One Image - a stdlib-only news infographic renderer.
 
-Writes ONE deterministic PNG (news.png) summarising a day of world news.
+Writes ONE deterministic PNG (entry.png) summarising a day of world news.
 No third-party libraries, no network. PNG bytes are encoded by hand
 (zlib + struct + binascii.crc32) and all drawing is done on an RGB
 pixel buffer with simple primitives and a tiny built-in 5x7 bitmap font.
 
-Run:  python3 main.py          -> writes ./news.png
+Run:  python3 main.py          -> writes entry.png to /output
+      (MAKEFUN_OUTPUT_DIR stands in for /output outside the grader;
+      with neither writable it writes ./news.png beside this file)
+The poster is drawn at 1280x1600, then downscaled to 819x1024 so the
+file stays within the gate's 1024x1024 / 1 MiB limits.
 Deterministic: same code + same data -> byte-identical PNG every run.
 """
 
@@ -17,51 +21,58 @@ import struct
 import zlib
 
 # =====================================================================
-# EDITABLE DATA  *** SWAP IN REAL, VERIFIED HEADLINES BEFORE SUBMISSION ***
+# EDITABLE DATA  *** VERIFIED 29 NOVEMBER 2026 HEADLINES ***
 # =====================================================================
-# The items below are PLACEHOLDER samples written only to exercise the
-# layout. They are NOT real news. Replace every headline/caption with
-# verified 29 November 2026 world news before submitting this entry.
+# Sources (checked 30 Nov 2026): Washington Post via NXplace Evening
+# Edition 29 Nov (Black Friday $13.1B / Cyber Monday $15.1B forecast);
+# AP via weather.com 29 Nov (El Nino floods Peru/Ecuador, 34 dead in
+# Ecuador); NBC News / CNN via NXplace + The True Story (Nvidia CEO
+# Jensen Huang House questioning over AI chips to China); Al Jazeera
+# via NXplace (Ebola 6,025 dead / 12,254 infections, DR Congo);
+# Deccan Herald / Gulf News via The True Story (Pakistan astronaut
+# Zeeshan Ali returns from China's space station); BBC / NYT via
+# NXplace + Euronews / Le Monde (Spain PM Sanchez concedes defeat to
+# the right-wing bloc in the 29 Nov snap election).
 # Keep headlines short (<= ~42 chars) and captions short (<= ~90 chars)
 # so they fit the cards. 4-6 items render best; exactly 6 fill the grid.
 
 EDITION_DATE = "29 NOVEMBER 2026"
 MASTHEAD = "WORLD IN ONE IMAGE"
 SUBTITLE = "THE DAY AT A GLANCE"
-TICKER = "SAMPLE EDITION - PLACEHOLDER HEADLINES - SWAP IN VERIFIED NEWS"
+TICKER = "29 NOVEMBER 2026 - WORLD HEADLINES AT A GLANCE"
 FOOTER = "RENDERED WITH PURE PYTHON STDLIB - NO NETWORK - DETERMINISTIC OUTPUT"
 
 # category keys map to icon drawings + accent colours below.
 NEWS_ITEMS = [
     {
         "category": "ECONOMY",
-        "headline": "Sample: markets steady as investors await rate decision",
-        "caption": "Placeholder caption. Swap in the verified market story of the day, with the key index move and one number that matters.",
+        "headline": "Black Friday online sales hit $13.1B",
+        "caption": "US online spending hit $13.1B; Cyber Monday forecast a record $15.1B.",
     },
     {
         "category": "CLIMATE",
-        "headline": "Sample: negotiators reach draft text on loss and damage",
-        "caption": "Placeholder caption. Replace with the real climate headline, where it happened, and what was actually agreed.",
+        "headline": "El Nino floods swamp Ecuador, Peru",
+        "caption": "Rivers burst in Piura and coastal Ecuador; 34 dead in Ecuador since August.",
     },
     {
         "category": "TECHNOLOGY",
-        "headline": "Sample: new chip promises big efficiency gains for AI",
-        "caption": "Placeholder caption. Swap in the real tech story: who shipped what, and the one spec or claim worth knowing.",
+        "headline": "Congress to press Nvidia CEO on AI chips",
+        "caption": "Jensen Huang faces House panels Tuesday over AI chips allegedly reaching China.",
     },
     {
         "category": "HEALTH",
-        "headline": "Sample: trial results offer hope for rare-disease patients",
-        "caption": "Placeholder caption. Replace with the verified health story, the study size, and what changes for patients.",
+        "headline": "Ebola deaths pass 6,000 in DR Congo",
+        "caption": "Al Jazeera: 6,025 dead, 12,254 infections in DR Congo's worst outbreak.",
     },
     {
         "category": "SPACE",
-        "headline": "Sample: probe sends back closest images yet of icy moon",
-        "caption": "Placeholder caption. Swap in the real space story: mission name, target, and the standout finding.",
+        "headline": "First Pakistan astronaut returns to Earth",
+        "caption": "Zeeshan Ali back after brief stay aboard China's space station.",
     },
     {
-        "category": "SPORT",
-        "headline": "Sample: late winner seals dramatic cup upset",
-        "caption": "Placeholder caption. Replace with the real result: teams, final score, and the moment that decided it.",
+        "category": "POLITICS",
+        "headline": "Spain PM Sanchez concedes election defeat",
+        "caption": "BBC: right-wing bloc heads for majority; Sanchez concedes after 8 years in power.",
     },
 ]
 
@@ -537,7 +548,7 @@ def render():
     foot_y = ticker_y + 58 + 30
     draw_text_centered(cv, WIDTH // 2, foot_y, FOOTER, 2, (150, 170, 205))
     foot_y += GLYPH_H * 2 + 14
-    sources = "SOURCES: TO BE ADDED WITH VERIFIED HEADLINES"
+    sources = "SOURCES: WASHINGTON POST - AP - NBC - AL JAZEERA - GULF NEWS - BBC"
     draw_text_centered(cv, WIDTH // 2, foot_y, sources, 2, (110, 130, 170))
 
     return cv
@@ -566,12 +577,35 @@ def encode_png(cv):
             + _chunk(b"IEND", b""))
 
 
+OUT_W, OUT_H = 819, 1024  # within the gate's 1024x1024 limit
+
+
+def downscale(cv, out_w, out_h):
+    """Nearest-neighbour downscale of the RGB buffer (deterministic)."""
+    out = Canvas(out_w, out_h)
+    for oy in range(out_h):
+        sy = oy * cv.h // out_h
+        for ox in range(out_w):
+            sx = ox * cv.w // out_w
+            si = (sy * cv.w + sx) * 3
+            oi = (oy * out_w + ox) * 3
+            out.px[oi:oi + 3] = cv.px[si:si + 3]
+    return out
+
+
 def main():
-    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "news.png")
-    cv = render()
+    cv = downscale(render(), OUT_W, OUT_H)
     png = encode_png(cv)
-    with open(out_path, "wb") as fh:
-        fh.write(png)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        out_path = os.path.join(out_dir, "entry.png")
+        with open(out_path, "wb") as fh:
+            fh.write(png)
+    except OSError:
+        out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "news.png")
+        with open(out_path, "wb") as fh:
+            fh.write(png)
     print(f"wrote {out_path} ({len(png)} bytes, {cv.w}x{cv.h})")
 
 

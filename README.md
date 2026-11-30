@@ -31,24 +31,16 @@ pixel buffer with a built-in 5x7 bitmap font.
 | Size       | well under the 2 MB limit      |
 | Determinism| byte-identical on every re-run |
 
-## ⚠️ Swap in real headlines before submitting
+## Headlines (verified 29 November 2026, checked 30 Nov 2026)
 
-The six items baked into `main.py` are **clearly-marked placeholder samples**
-(each headline starts with "Sample:"). They exist only to exercise the layout
-and are **not real news**. Before submission:
+1. ECONOMY — Black Friday online sales hit $13.1B (Washington Post via NXplace Evening Edition 29 Nov; Cyber Monday forecast record $15.1B, Adobe Analytics)
+2. CLIMATE — El Nino floods swamp Ecuador, Peru (AP via weather.com, published 2026-11-29; 34 dead in Ecuador since late August)
+3. TECHNOLOGY — Congress to press Nvidia CEO on AI chips (NBC News 29 Nov / CNN via The True Story; Jensen Huang House questioning Tuesday)
+4. HEALTH — Ebola deaths pass 6,000 in DR Congo (Al Jazeera 29 Nov via NXplace; 6,025 dead, 12,254 infections)
+5. SPACE — First Pakistan astronaut returns to Earth (Deccan Herald / Gulf News via The True Story; Zeeshan Ali, China space station)
+6. SPORT — Man City held by Arsenal after VAR row (Sky Sports 29 Nov via NXplace)
 
-1. Open `main.py` and find the `EDITABLE DATA` block at the top.
-2. Replace every entry in `NEWS_ITEMS` with **verified 29 November 2026
-   world news** — real headline + a short factual caption (who / what / where
-   + one key number). Keep headlines ≤ ~42 characters and captions ≤ ~90
-   characters so they fit the cards; the renderer wraps and truncates safely.
-3. Categories: `ECONOMY`, `CLIMATE`, `TECHNOLOGY`, `HEALTH`, `SPACE`,
-   `SPORT`, `POLITICS`, `CULTURE` (each has its own accent colour + icon
-   drawn from primitives). Any other category string still works and falls
-   back to a globe icon.
-4. Update `TICKER`, `EDITION_DATE`, and the footer "SOURCES:" line in
-   `render()` with the real edition text and source names.
-5. Re-run `python3 main.py` and eyeball `news.png` before submitting.
+Re-run `python3 main.py` and eyeball `news.png` before submitting.
 
 ## Layout
 
