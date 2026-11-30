@@ -57,16 +57,16 @@ HERO = {
 }
 
 NEWS_ITEMS = [
-    {"region": "SWITZERLAND", "category": "POLITICS", "headline": "Swiss voters ease arms export rules", "caption": "54.3% back War Materiel Act change in referendum."},
+    {"region": "SWITZERLAND", "category": "POLITICS", "headline": "Swiss voters ease arms export rules", "caption": "54.3% back War Materiel Act change."},
     {"region": "UK", "category": "POLITICS", "headline": "Labour plans 1.6bn-pound BBC levy", "caption": "Telegraph: levy on streamers to fund the BBC."},
-    {"region": "UK", "category": "POLITICS", "headline": "Man charged over murder of girl, 16", "caption": "Guardian: charge over Newham killing of teenager."},
+    {"region": "UK", "category": "POLITICS", "headline": "Man charged over murder of girl, 16", "caption": "Guardian: charge over Newham killing."},
     {"region": "UK", "category": "ECONOMY", "headline": "Chancellor urges lock-in on energy bills", "caption": "Times: fix bills before prices soar this winter."},
     {"region": "UK", "category": "CULTURE", "headline": "Harry Styles fan hurt in balcony fall", "caption": "BBC: fan injured after fall from balcony."},
-    {"region": "ISRAEL", "category": "POLITICS", "headline": "Netanyahu unity talks end without deal", "caption": "AP: unity government prospect fizzles after meeting."},
+    {"region": "ISRAEL", "category": "POLITICS", "headline": "Netanyahu unity talks end without deal", "caption": "AP: unity government prospect fizzles."},
     {"region": "SAUDI ARABIA", "category": "CONFLICT", "headline": "Pakistan sends troops to Saudi Arabia", "caption": "AP: deployment after Houthi attacks on kingdom."},
     {"region": "GULF", "category": "CONFLICT", "headline": "US destroys IRGC sea drone in Hormuz", "caption": "Drone was laying mines in shipping lane."},
-    {"region": "GAZA", "category": "CONFLICT", "headline": "Israel approves force to disarm Hamas", "caption": "Security cabinet backs initial deployment to Gaza."},
-    {"region": "IRAN", "category": "CONFLICT", "headline": "Iran: US drone hit fishing boat", "caption": "Reuters: boat struck off Sirik; two rescued, one missing."},
+    {"region": "GAZA", "category": "CONFLICT", "headline": "Israel approves force to disarm Hamas", "caption": "Security cabinet backs deployment to Gaza."},
+    {"region": "IRAN", "category": "CONFLICT", "headline": "Iran: US drone hit fishing boat", "caption": "Reuters: boat struck off Sirik; two rescued."},
     {"region": "GULF", "category": "CONFLICT", "headline": "Tanker ablaze in Hormuz mine strike", "caption": "Al Jazeera: tanker caught fire east of strait."},
     {"region": "US", "category": "POLITICS", "headline": "Congress faces Dec 11 funding deadline", "caption": "Lawmakers must pass funding to avert lapse."},
     {"region": "US", "category": "CLIMATE", "headline": "Storms snarl Thanksgiving travel", "caption": "AP: 4,300 delays; 3M+ screenings expected Sunday."},
@@ -79,9 +79,9 @@ NEWS_ITEMS = [
     {"region": "ECUADOR", "category": "CLIMATE", "headline": "El Nino floods swamp Ecuador and Peru", "caption": "34 dead in Ecuador since August; rivers burst."},
     {"region": "FALKLANDS", "category": "POLITICS", "headline": "Tribunal rejects bid to halt oil project", "caption": "Sea Lion project off Falklands can proceed."},
     {"region": "DR CONGO", "category": "HEALTH", "headline": "Ebola deaths pass 6,000 in DR Congo", "caption": "6,025 dead, 12,254 infections confirmed."},
-    {"region": "PAKISTAN", "category": "SPACE", "headline": "Pakistan astronaut returns from space", "caption": "Zeeshan Ali back after stay on Tiangong station."},
-    {"region": "TAIWAN", "category": "POLITICS", "headline": "Ruling party gains in Taiwan vote", "caption": "DPP wins 10 of 22 races; Beijing insists on reunification."},
-    {"region": "PHILIPPINES", "category": "POLITICS", "headline": "Duterte ICC trial opens in The Hague", "caption": "Ex-president faces crimes-against-humanity trial."},
+    {"region": "PAKISTAN", "category": "SPACE", "headline": "Pakistan astronaut returns from space", "caption": "Zeeshan Ali back after stay on Tiangong."},
+    {"region": "TAIWAN", "category": "POLITICS", "headline": "Ruling party gains in Taiwan vote", "caption": "DPP wins 10 of 22 races in local vote."},
+    {"region": "PHILIPPINES", "category": "POLITICS", "headline": "Duterte ICC trial opens in The Hague", "caption": "Ex-president faces ICC trial."},
     {"region": "AUSTRALIA", "category": "ECONOMY", "headline": "ASX closes higher on miners, tech", "caption": "AI optimism lifts Australian shares."},
     {"region": "ENERGY", "category": "ECONOMY", "headline": "OPEC+ delays capacity decision", "caption": "Members put off contentious capacity call."},
     {"region": "TECH", "category": "TECHNOLOGY", "headline": "iPod Nano finally runs iOS", "caption": "7th-gen Nano runs iOS and classic apps."},
@@ -504,7 +504,7 @@ def render():
     y = 74
     draw_text_centered(cv, WIDTH // 2, y, MASTHEAD, 7, WHITE, bold=True)
     y += GLYPH_H * 7 + 14
-    subtitle = "31 STORIES - 20 REGIONS - ONE DAY OF WORLD NEWS"
+    subtitle = "21 STORIES - 17 REGIONS - ONE DAY OF WORLD NEWS"
     sub_scale = 3
     sub_w = text_width(subtitle, sub_scale)
     rule_y = y + (GLYPH_H * sub_scale) // 2
@@ -538,14 +538,16 @@ def render():
                  WIDTH - 2 * margin - 52, line_gap=5, max_lines=1)
     y += hero_h + 16
 
-    # --- story grid: 3 columns x 10 rows ------------------------------
-    cols, rows = 3, 10
+    # --- story grid: 2 columns x 10 rows ------------------------------
+    cols, rows = 2, 10
     gap = 12
     grid_top = y
     grid_bottom = HEIGHT - 110
     card_w = (WIDTH - 2 * margin - (cols - 1) * gap) // cols
     card_h = (grid_bottom - grid_top - (rows - 1) * gap) // rows
-    items = NEWS_ITEMS[:cols * rows]
+    # Curated 20: every region/category represented, duplicates cut.
+    keep = [0, 1, 2, 5, 6, 7, 8, 9, 11, 13, 14, 15, 19, 20, 21, 22, 23, 24, 28, 29]
+    items = [NEWS_ITEMS[i] for i in keep][:cols * rows]
     for idx, item in enumerate(items):
         col, row = idx % cols, idx // cols
         cx0 = margin + col * (card_w + gap)
@@ -575,9 +577,9 @@ def render():
         ty = draw_wrapped(cv, inner_x, ty, item["headline"], 3, INK,
                           inner_w, line_gap=3, bold=True, max_lines=2)
         ty += 3
-        # caption (scale 1, up to 2 lines)
-        draw_wrapped(cv, inner_x, ty, item["caption"], 1, MUTED,
-                     inner_w, line_gap=2, max_lines=2)
+        # caption (scale 2, 1 line)
+        draw_wrapped(cv, inner_x, ty, item["caption"], 2, MUTED,
+                     inner_w, line_gap=2, max_lines=1)
 
     # --- ticker bar ---------------------------------------------------
     ticker_y = HEIGHT - 96
