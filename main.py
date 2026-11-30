@@ -43,37 +43,65 @@ TICKER = "29 NOVEMBER 2026 - WORLD HEADLINES AT A GLANCE"
 FOOTER = "RENDERED WITH PURE PYTHON STDLIB - NO NETWORK - DETERMINISTIC OUTPUT"
 
 # category keys map to icon drawings + accent colours below.
+# 46 stories of Sunday 29 November 2026 (hero + 45 grid), each tagged
+# with its region. Sources checked 30 Nov 2026: BBC, AP, Reuters,
+# Washington Post, NBC, Al Jazeera, El Pais, Sky Sports, WSJ, Times,
+# Telegraph, Guardian, Politico, MacRumors, Eurogamer, SMH and the
+# NXplace / Russell Record / Seven Lights 29 Nov editions.
+
+HERO = {
+    "region": "SPAIN",
+    "category": "POLITICS",
+    "headline": "Spain PM Sanchez concedes defeat as right bloc wins",
+    "caption": "Right-wing bloc projected 178 seats; Sanchez out after 8 years in power. (BBC)",
+}
+
 NEWS_ITEMS = [
-    {
-        "category": "ECONOMY",
-        "headline": "Black Friday online sales hit $13.1B",
-        "caption": "US online spending hit $13.1B; Cyber Monday forecast a record $15.1B.",
-    },
-    {
-        "category": "CLIMATE",
-        "headline": "El Nino floods swamp Ecuador, Peru",
-        "caption": "Rivers burst in Piura and coastal Ecuador; 34 dead in Ecuador since August.",
-    },
-    {
-        "category": "TECHNOLOGY",
-        "headline": "Congress to press Nvidia CEO on AI chips",
-        "caption": "Jensen Huang faces House panels Tuesday over AI chips allegedly reaching China.",
-    },
-    {
-        "category": "HEALTH",
-        "headline": "Ebola deaths pass 6,000 in DR Congo",
-        "caption": "Al Jazeera: 6,025 dead, 12,254 infections in DR Congo's worst outbreak.",
-    },
-    {
-        "category": "SPACE",
-        "headline": "First Pakistan astronaut returns to Earth",
-        "caption": "Zeeshan Ali back after brief stay aboard China's space station.",
-    },
-    {
-        "category": "POLITICS",
-        "headline": "Spain PM Sanchez concedes election defeat",
-        "caption": "BBC: right-wing bloc heads for majority; Sanchez concedes after 8 years in power.",
-    },
+    {"region": "SWITZERLAND", "category": "POLITICS", "headline": "Swiss voters ease arms export rules", "caption": "54.3% back War Materiel Act change in referendum."},
+    {"region": "UK", "category": "POLITICS", "headline": "Labour plans 1.6bn-pound streaming levy for BBC", "caption": "Telegraph: levy on streamers to fund the BBC."},
+    {"region": "UK", "category": "TECHNOLOGY", "headline": "Minister warns of more cyberattacks after govt hack", "caption": "Expect more frequent attacks, minister says."},
+    {"region": "UK", "category": "POLITICS", "headline": "Man charged over murder of girl, 16, in London", "caption": "Guardian: charge over Newham killing of teenager."},
+    {"region": "UK", "category": "ECONOMY", "headline": "Chancellor urges households to lock in energy bills", "caption": "Times: fix bills before prices soar this winter."},
+    {"region": "ALBANIA", "category": "POLITICS", "headline": "Violent protests rock Albania", "caption": "Clashes reported as unrest spreads."},
+    {"region": "FRANCE", "category": "ECONOMY", "headline": "France credit outlook cut", "caption": "Outlook lowered amid fiscal worries."},
+    {"region": "UK", "category": "CULTURE", "headline": "Harry Styles fan hurt in balcony fall at concert", "caption": "BBC: fan injured after fall from balcony."},
+    {"region": "ISRAEL", "category": "POLITICS", "headline": "Netanyahu-Eisenkot unity talks end without deal", "caption": "AP: unity government prospect fizzles after meeting."},
+    {"region": "SAUDI ARABIA", "category": "CONFLICT", "headline": "Pakistan sends troops to Saudi under defense pact", "caption": "AP: deployment after Houthi attacks on kingdom."},
+    {"region": "GULF", "category": "CONFLICT", "headline": "US destroys IRGC sea drone mining Hormuz strait", "caption": "Drone was laying mines in shipping lane."},
+    {"region": "GAZA", "category": "CONFLICT", "headline": "Israel approves intl force to disarm Hamas", "caption": "Security cabinet backs initial deployment to Gaza."},
+    {"region": "IRAN", "category": "CONFLICT", "headline": "Iran says US drone hit fishing boat; one missing", "caption": "Reuters: boat struck off Sirik; two rescued."},
+    {"region": "GULF", "category": "CONFLICT", "headline": "Tanker ablaze in Hormuz after striking naval mine", "caption": "Al Jazeera: tanker caught fire east of strait."},
+    {"region": "US", "category": "POLITICS", "headline": "Congress faces Dec 11 government funding deadline", "caption": "Lawmakers must pass funding to avert lapse."},
+    {"region": "US", "category": "CLIMATE", "headline": "Storms snarl Thanksgiving travel; 4,300 delays", "caption": "AP: 3M+ screenings expected Sunday."},
+    {"region": "US", "category": "DISASTER", "headline": "5.0 quake off Los Angeles; 90+ aftershocks", "caption": "Mainshock offshore near Manhattan Beach."},
+    {"region": "US", "category": "ECONOMY", "headline": "Black Friday online sales hit $13.1B", "caption": "Cyber Monday forecast a record $15.1B."},
+    {"region": "US", "category": "TECHNOLOGY", "headline": "Congress to press Nvidia CEO on China AI chips", "caption": "Huang faces panels over chips reaching China."},
+    {"region": "US", "category": "ECONOMY", "headline": "Trump family crypto token loses half its value", "caption": "Flagship token sinks amid backer attacks."},
+    {"region": "US", "category": "CULTURE", "headline": "Hunger Games tops Thanksgiving box office", "caption": "Sunrise on the Reaping leads with $56.8M."},
+    {"region": "US", "category": "CULTURE", "headline": "Mike Love, Beach Boys founder, dies at 85", "caption": "Co-founded the Beach Boys in 1961."},
+    {"region": "CANADA", "category": "POLITICS", "headline": "Canada ends remote border permits", "caption": "Remote border crossing permits scrapped."},
+    {"region": "ECUADOR", "category": "CLIMATE", "headline": "El Nino floods swamp Ecuador and Peru", "caption": "34 dead in Ecuador since August; rivers burst."},
+    {"region": "FALKLANDS", "category": "POLITICS", "headline": "Tribunal rejects Argentina bid to halt oil project", "caption": "Sea Lion project off Falklands can proceed."},
+    {"region": "PERU", "category": "DISASTER", "headline": "Helicopter crash in Peru", "caption": "Reported Sunday; details emerging."},
+    {"region": "VENEZUELA", "category": "POLITICS", "headline": "Venezuela repeals opposition ban", "caption": "Ban on opposition figures lifted."},
+    {"region": "DR CONGO", "category": "HEALTH", "headline": "Ebola deaths pass 6,000 in DR Congo outbreak", "caption": "6,025 dead, 12,254 infections confirmed."},
+    {"region": "UGANDA", "category": "HEALTH", "headline": "Ebola mRNA vaccine trial in Uganda", "caption": "Trial under way as region battles outbreaks."},
+    {"region": "KENYA", "category": "POLITICS", "headline": "Cult leader convicted over 123 deaths in Kenya", "caption": "Conviction over mass deaths in cult case."},
+    {"region": "GUINEA-BISSAU", "category": "POLITICS", "headline": "Election delays in Guinea-Bissau", "caption": "Vote pushed back amid political tension."},
+    {"region": "SOUTH AFRICA", "category": "POLITICS", "headline": "Johannesburg elects new mayor", "caption": "Mayoral result declared in Joburg."},
+    {"region": "PAKISTAN", "category": "SPACE", "headline": "First Pakistan astronaut returns from China station", "caption": "Zeeshan Ali back after stay on Tiangong."},
+    {"region": "TAIWAN", "category": "POLITICS", "headline": "Ruling party gains in Taiwan local elections", "caption": "DPP wins 10 of 22 races; Beijing insists on reunification."},
+    {"region": "PHILIPPINES", "category": "POLITICS", "headline": "Families seek justice as Duterte ICC trial opens", "caption": "Ex-president faces crimes-against-humanity trial."},
+    {"region": "PAKISTAN", "category": "DISASTER", "headline": "Karachi building collapse", "caption": "Building collapse reported in Karachi."},
+    {"region": "INDIA", "category": "TECHNOLOGY", "headline": "Police use water cannons at Meta office protest", "caption": "Protesters dispersed outside Meta office."},
+    {"region": "AUSTRALIA", "category": "ECONOMY", "headline": "ASX closes higher as miners and tech rally", "caption": "AI optimism lifts Australian shares."},
+    {"region": "AUSTRALIA", "category": "POLITICS", "headline": "Victorian Coalition landslide in state vote", "caption": "Coalition sweeps Victorian election."},
+    {"region": "NEW ZEALAND", "category": "POLITICS", "headline": "Coalition talks under way in New Zealand", "caption": "Parties negotiate after election result."},
+    {"region": "ENERGY", "category": "ECONOMY", "headline": "OPEC+ delays production capacity decision", "caption": "Members put off contentious capacity call."},
+    {"region": "ANTARCTICA", "category": "CLIMATE", "headline": "Record low Antarctic sea ice", "caption": "Sea ice at record low, scientists report."},
+    {"region": "TECH", "category": "TECHNOLOGY", "headline": "iPod Nano finally runs iOS in unofficial project", "caption": "7th-gen Nano runs iOS and classic apps."},
+    {"region": "GAMING", "category": "CULTURE", "headline": "GTA 6 praised for fidelity as game design", "caption": "Eurogamer hails visual beauty and scale."},
+    {"region": "ENGLAND", "category": "SPORT", "headline": "Man City denied by VAR in draw at Arsenal", "caption": "Sky: shocking handball call in thriller."},
 ]
 
 # =====================================================================
@@ -101,6 +129,8 @@ CATEGORY_COLORS = {
     "SPORT": (230, 126, 34),
     "POLITICS": (192, 57, 43),
     "CULTURE": (199, 0, 57),
+    "CONFLICT": (150, 30, 30),
+    "DISASTER": (217, 95, 14),
 }
 DEFAULT_ACCENT = (70, 90, 120)
 
@@ -427,6 +457,29 @@ def icon_star(cv, x, y, s, color):
         cv.line(x0, y0, x1, y1, color, 5)
 
 
+def icon_crosshair(cv, x, y, s, color):
+    cx, cy = x + s // 2, y + s // 2
+    cv.circle_outline(cx, cy, s // 2 - 4, color, 3)
+    cv.fill_circle(cx, cy, max(2, s // 12), color)
+    cv.line(cx, y + 2, cx, y + s // 4, color, 3)
+    cv.line(cx, y + 3 * s // 4, cx, y + s - 2, color, 3)
+    cv.line(x + 2, cy, x + s // 4, cy, color, 3)
+    cv.line(x + 3 * s // 4, cy, x + s - 2, cy, color, 3)
+
+
+def icon_alert(cv, x, y, s, color):
+    # triangle with exclamation
+    cx = x + s // 2
+    top = y + 4
+    bot = y + s - 6
+    half = s // 2 - 4
+    cv.line(cx, top, cx - half, bot, color, 4)
+    cv.line(cx, top, cx + half, bot, color, 4)
+    cv.line(cx - half, bot, cx + half, bot, color, 4)
+    cv.fill_rect(cx - 2, top + s // 4, 5, s // 3, color)
+    cv.fill_circle(cx, bot - s // 8, 3, color)
+
+
 ICONS = {
     "ECONOMY": icon_chart,
     "CLIMATE": icon_sun,
@@ -436,6 +489,8 @@ ICONS = {
     "SPORT": icon_ball,
     "POLITICS": icon_building,
     "CULTURE": icon_star,
+    "CONFLICT": icon_crosshair,
+    "DISASTER": icon_alert,
 }
 
 
@@ -448,113 +503,118 @@ def render():
     cv.v_gradient(NAVY_TOP, NAVY_BOTTOM)
 
     # subtle dotted texture in the header band (deterministic pattern)
-    for yy in range(0, 330, 26):
+    for yy in range(0, 210, 26):
         for xx in range(13 if (yy // 26) % 2 else 0, WIDTH, 26):
             cv.fill_circle(xx, yy, 2, (30, 52, 92))
 
-    margin = 56
+    margin = 40
 
     # --- top rule + date line ---------------------------------------
-    cv.fill_rect(0, 0, WIDTH, 14, RED)
-    draw_text(cv, margin, 44, EDITION_DATE, 3, GOLD, bold=True)
+    cv.fill_rect(0, 0, WIDTH, 12, RED)
+    draw_text(cv, margin, 30, "SUNDAY 29 NOVEMBER 2026", 3, GOLD, bold=True)
     edition = "DAILY BRIEFING"
-    draw_text(cv, WIDTH - margin - text_width(edition, 3), 44, edition, 3, WHITE)
+    draw_text(cv, WIDTH - margin - text_width(edition, 3), 30, edition, 3, WHITE)
 
     # --- masthead ----------------------------------------------------
-    y = 96
-    draw_text_centered(cv, WIDTH // 2, y, MASTHEAD, 9, WHITE, bold=True)
-    y += GLYPH_H * 9 + 22
-    sub_scale = 4
-    sub_w = text_width(SUBTITLE, sub_scale)
+    y = 66
+    draw_text_centered(cv, WIDTH // 2, y, MASTHEAD, 6, WHITE, bold=True)
+    y += GLYPH_H * 6 + 12
+    subtitle = "46 STORIES - 32 REGIONS - ONE DAY OF WORLD NEWS"
+    sub_scale = 3
+    sub_w = text_width(subtitle, sub_scale)
     rule_y = y + (GLYPH_H * sub_scale) // 2
-    cv.fill_rect(margin, rule_y, (WIDTH - sub_w) // 2 - margin - 24, 3, GOLD)
-    cv.fill_rect(WIDTH // 2 + sub_w // 2 + 24, rule_y,
-                 (WIDTH - sub_w) // 2 - margin - 24, 3, GOLD)
-    draw_text_centered(cv, WIDTH // 2, y, SUBTITLE, sub_scale, GOLD)
-    y += GLYPH_H * sub_scale + 26
+    cv.fill_rect(margin, rule_y, (WIDTH - sub_w) // 2 - margin - 20, 3, GOLD)
+    cv.fill_rect(WIDTH // 2 + sub_w // 2 + 20, rule_y,
+                 (WIDTH - sub_w) // 2 - margin - 20, 3, GOLD)
+    draw_text_centered(cv, WIDTH // 2, y, subtitle, sub_scale, GOLD)
+    y += GLYPH_H * sub_scale + 18
 
-    # globe badge centred under the subtitle
-    badge = 92
-    icon_globe(cv, WIDTH // 2 - badge // 2, y, badge, (120, 180, 240))
-    y += badge + 30
+    # --- hero top story (full width) ---------------------------------
+    hero_h = 132
+    accent = CATEGORY_COLORS.get(HERO["category"].upper(), DEFAULT_ACCENT)
+    cv.rounded_rect(margin + 6, y + 8, WIDTH - 2 * margin, hero_h, 16, (8, 14, 30))
+    cv.rounded_rect(margin, y, WIDTH - 2 * margin, hero_h, 16, CARD_BG)
+    cv.fill_rect(margin + 16, y, WIDTH - 2 * margin - 32, 9, accent)
+    cv.fill_circle(margin + 16, y + 9, 9, accent)
+    cv.fill_circle(WIDTH - margin - 16, y + 9, 9, accent)
+    hx = margin + 26
+    hy = y + 24
+    tag = "TOP STORY - " + HERO["region"] + " - 29 NOV"
+    pill_w = text_width(tag, 2) + 26
+    cv.rounded_rect(hx, hy, pill_w, 30, 15, RED)
+    draw_text(cv, hx + 13, hy + (30 - GLYPH_H * 2) // 2, tag, 2, WHITE, bold=True)
+    icon_fn = ICONS.get(HERO["category"].upper(), icon_globe)
+    icon_fn(cv, WIDTH - margin - 26 - 56, hy - 8, 56, accent)
+    hy += 42
+    hy = draw_wrapped(cv, hx, hy, HERO["headline"], 3, INK,
+                      WIDTH - 2 * margin - 52, line_gap=5, bold=True, max_lines=2)
+    hy += 4
+    draw_wrapped(cv, hx, hy, HERO["caption"], 2, MUTED,
+                 WIDTH - 2 * margin - 52, line_gap=5, max_lines=1)
+    y += hero_h + 16
 
-    # --- news card grid (2 cols x 3 rows) ----------------------------
-    gap = 28
-    card_w = (WIDTH - 2 * margin - gap) // 2
-    card_h = 318
-    items = NEWS_ITEMS[:6]
+    # --- story grid: 3 columns x 15 rows ------------------------------
+    cols, rows = 3, 15
+    gap = 12
+    grid_top = y
+    grid_bottom = HEIGHT - 110
+    card_w = (WIDTH - 2 * margin - (cols - 1) * gap) // cols
+    card_h = (grid_bottom - grid_top - (rows - 1) * gap) // rows
+    items = NEWS_ITEMS[:cols * rows]
     for idx, item in enumerate(items):
-        col, row = idx % 2, idx // 2
+        col, row = idx % cols, idx // cols
         cx0 = margin + col * (card_w + gap)
-        cy0 = y + row * (card_h + gap)
-        accent = CATEGORY_COLORS.get(item["category"].upper(), DEFAULT_ACCENT)
+        cy0 = grid_top + row * (card_h + gap)
+        cat = item["category"].upper()
+        accent = CATEGORY_COLORS.get(cat, DEFAULT_ACCENT)
 
-        # soft shadow + card
-        cv.rounded_rect(cx0 + 8, cy0 + 10, card_w, card_h, 18, (8, 14, 30))
-        cv.rounded_rect(cx0, cy0, card_w, card_h, 18, CARD_BG)
-        # accent top strip (clipped look via two rects)
-        cv.fill_rect(cx0 + 18, cy0, card_w - 36, 10, accent)
-        cv.fill_circle(cx0 + 18, cy0 + 10, 10, accent)
-        cv.fill_circle(cx0 + card_w - 18, cy0 + 10, 10, accent)
+        cv.rounded_rect(cx0 + 4, cy0 + 5, card_w, card_h, 10, (8, 14, 30))
+        cv.rounded_rect(cx0, cy0, card_w, card_h, 10, CARD_BG)
+        cv.fill_rect(cx0 + 10, cy0, card_w - 20, 6, accent)
+        cv.fill_circle(cx0 + 10, cy0 + 6, 6, accent)
+        cv.fill_circle(cx0 + card_w - 10, cy0 + 6, 6, accent)
 
-        pad = 26
+        pad = 12
         inner_x = cx0 + pad
         inner_w = card_w - 2 * pad
-        ty = cy0 + 30
+        ty = cy0 + 10
 
-        # number badge + category pill
-        num = str(idx + 1)
-        cv.fill_circle(inner_x + 20, ty + 20, 20, accent)
-        draw_text_centered(cv, inner_x + 20, ty + 20 - (GLYPH_H * 2) // 2, num, 2, WHITE, bold=True)
-        cat = item["category"].upper()
-        pill_w = text_width(cat, 2) + 28
-        pill_x = inner_x + 56
-        cv.rounded_rect(pill_x, ty + 4, pill_w, 32, 16, accent)
-        draw_text(cv, pill_x + 14, ty + 4 + (32 - GLYPH_H * 2) // 2, cat, 2, WHITE, bold=True)
-
-        # icon at top-right of the card
-        icon_size = 64
+        # region + category tag (scale 1), icon top-right
+        tag = item["region"] + " - " + cat
+        draw_text(cv, inner_x, ty, tag, 1, accent, bold=True)
         icon_fn = ICONS.get(cat, icon_globe)
-        icon_fn(cv, cx0 + card_w - pad - icon_size, ty - 6, icon_size, accent)
+        icon_fn(cv, cx0 + card_w - pad - 22, ty - 3, 22, accent)
+        ty += GLYPH_H + 4
 
-        ty += 58
-        # headline (bold, up to 3 lines)
-        ty = draw_wrapped(cv, inner_x, ty, item["headline"], 3, INK,
-                          inner_w, line_gap=8, bold=True, max_lines=3)
-        ty += 10
-        # divider
-        cv.fill_rect(inner_x, ty, 64, 4, accent)
-        ty += 16
-        # caption (up to 4 lines)
-        draw_wrapped(cv, inner_x, ty, item["caption"], 2, MUTED,
-                     inner_w, line_gap=7, max_lines=4)
-
-    grid_bottom = y + 3 * card_h + 2 * gap
+        # headline (bold scale 2, up to 2 lines)
+        ty = draw_wrapped(cv, inner_x, ty, item["headline"], 2, INK,
+                          inner_w, line_gap=2, bold=True, max_lines=2)
+        ty += 2
+        # caption (scale 1, up to 2 lines)
+        draw_wrapped(cv, inner_x, ty, item["caption"], 1, MUTED,
+                     inner_w, line_gap=2, max_lines=1)
 
     # --- ticker bar ---------------------------------------------------
-    ticker_y = grid_bottom + 34
-    cv.fill_rect(0, ticker_y, WIDTH, 58, RED)
-    label = "LATEST"
-    cv.fill_rect(margin - 14, ticker_y + 10, text_width(label, 3) + 28, 38, WHITE)
-    draw_text(cv, margin, ticker_y + 10 + (38 - GLYPH_H * 3) // 2, label, 3, RED, bold=True)
-    tick_x = margin + text_width(label, 3) + 48
+    ticker_y = HEIGHT - 96
+    cv.fill_rect(0, ticker_y, WIDTH, 46, RED)
+    label = "29 NOV 2026"
+    cv.fill_rect(margin - 10, ticker_y + 7, text_width(label, 3) + 24, 32, WHITE)
+    draw_text(cv, margin + 2, ticker_y + 7 + (32 - GLYPH_H * 3) // 2, label, 3, RED, bold=True)
+    tick_x = margin + text_width(label, 3) + 40
     tick_scale = 2
-    tick_text = TICKER
+    tick_text = "SPAIN ELECTION - EBOLA IN CONGO - LA QUAKE - BLACK FRIDAY $13.1B - PAKISTAN TROOPS TO SAUDI - NVIDIA HEARINGS"
     while text_width(tick_text, tick_scale) > WIDTH - tick_x - margin and len(tick_text) > 4:
         tick_text = tick_text[:-4]
-    draw_text(cv, tick_x, ticker_y + (58 - GLYPH_H * tick_scale) // 2, tick_text, tick_scale, WHITE)
+    draw_text(cv, tick_x, ticker_y + (46 - GLYPH_H * tick_scale) // 2, tick_text, tick_scale, WHITE)
 
     # --- footer -------------------------------------------------------
-    foot_y = ticker_y + 58 + 30
-    draw_text_centered(cv, WIDTH // 2, foot_y, FOOTER, 2, (150, 170, 205))
-    foot_y += GLYPH_H * 2 + 14
-    sources = "SOURCES: WASHINGTON POST - AP - NBC - AL JAZEERA - GULF NEWS - BBC"
-    draw_text_centered(cv, WIDTH // 2, foot_y, sources, 2, (110, 130, 170))
+    foot_y = ticker_y + 46 + 12
+    sources = "SOURCES: BBC - AP - REUTERS - WASHINGTON POST - AL JAZEERA - NBC - SKY - TIMES"
+    draw_text_centered(cv, WIDTH // 2, foot_y, sources, 2, (150, 170, 205))
 
     return cv
 
 
-# =====================================================================
 # Minimal deterministic PNG encoder (RGB8, filter 0, zlib level 9)
 # =====================================================================
 
@@ -581,15 +641,41 @@ OUT_W, OUT_H = 819, 1024  # within the gate's 1024x1024 limit
 
 
 def downscale(cv, out_w, out_h):
-    """Nearest-neighbour downscale of the RGB buffer (deterministic)."""
+    """Area-average downscale of the RGB buffer (deterministic)."""
     out = Canvas(out_w, out_h)
+    x_ratio = cv.w / out_w
+    y_ratio = cv.h / out_h
     for oy in range(out_h):
-        sy = oy * cv.h // out_h
+        y0 = oy * y_ratio
+        y1 = y0 + y_ratio
+        sy0 = int(y0)
+        sy1 = min(cv.h - 1, int(y1))
         for ox in range(out_w):
-            sx = ox * cv.w // out_w
-            si = (sy * cv.w + sx) * 3
+            x0 = ox * x_ratio
+            x1 = x0 + x_ratio
+            sx0 = int(x0)
+            sx1 = min(cv.w - 1, int(x1))
+            r = g = b = 0.0
+            wsum = 0.0
+            for sy in range(sy0, sy1 + 1):
+                wy = min(y1, sy + 1) - max(y0, sy)
+                if wy <= 0:
+                    continue
+                row = sy * cv.w * 3
+                for sx in range(sx0, sx1 + 1):
+                    wx = min(x1, sx + 1) - max(x0, sx)
+                    if wx <= 0:
+                        continue
+                    w = wx * wy
+                    i = row + sx * 3
+                    r += cv.px[i] * w
+                    g += cv.px[i + 1] * w
+                    b += cv.px[i + 2] * w
+                    wsum += w
             oi = (oy * out_w + ox) * 3
-            out.px[oi:oi + 3] = cv.px[si:si + 3]
+            out.px[oi] = int(r / wsum + 0.5)
+            out.px[oi + 1] = int(g / wsum + 0.5)
+            out.px[oi + 2] = int(b / wsum + 0.5)
     return out
 
 
