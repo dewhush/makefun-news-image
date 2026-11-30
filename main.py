@@ -5,7 +5,7 @@ World in One Image - a stdlib-only news infographic renderer.
 Writes ONE deterministic PNG (entry.png) summarising a day of world news.
 No third-party libraries, no network. PNG bytes are encoded by hand
 (zlib + struct + binascii.crc32) and all drawing is done on an RGB
-pixel buffer with simple primitives and a tiny built-in 5x7 bitmap font.
+pixel buffer with simple primitives and a tiny built-in 8x8 bitmap font.
 
 Run:  python3 main.py          -> writes entry.png to /output
       (MAKEFUN_OUTPUT_DIR stands in for /output outside the grader;
@@ -57,36 +57,36 @@ HERO = {
 }
 
 NEWS_ITEMS = [
-    {"region": "SWITZERLAND", "category": "POLITICS", "headline": "Swiss voters ease arms export rules", "caption": "54.3% back War Materiel Act change."},
-    {"region": "UK", "category": "POLITICS", "headline": "Labour plans 1.6bn-pound BBC levy", "caption": "Telegraph: levy on streamers to fund the BBC."},
-    {"region": "UK", "category": "POLITICS", "headline": "Man charged over murder of girl, 16", "caption": "Guardian: charge over Newham killing."},
+    {"region": "SWITZERLAND", "category": "POLITICS", "headline": "Swiss voters ease arms export rules", "caption": "54.3% back War Materiel Act"},
+    {"region": "UK", "category": "POLITICS", "headline": "Labour plans 1.6bn-pound BBC levy", "caption": "Telegraph: levy on streamers"},
+    {"region": "UK", "category": "POLITICS", "headline": "Man charged over murder of girl, 16", "caption": "Guardian: charge over Newham"},
     {"region": "UK", "category": "ECONOMY", "headline": "Chancellor urges lock-in on energy bills", "caption": "Times: fix bills before prices soar this winter."},
     {"region": "UK", "category": "CULTURE", "headline": "Harry Styles fan hurt in balcony fall", "caption": "BBC: fan injured after fall from balcony."},
-    {"region": "ISRAEL", "category": "POLITICS", "headline": "Netanyahu unity talks end without deal", "caption": "AP: unity government prospect fizzles."},
-    {"region": "SAUDI ARABIA", "category": "CONFLICT", "headline": "Pakistan sends troops to Saudi Arabia", "caption": "AP: deployment after Houthi attacks on kingdom."},
-    {"region": "GULF", "category": "CONFLICT", "headline": "US destroys IRGC sea drone in Hormuz", "caption": "Drone was laying mines in shipping lane."},
-    {"region": "GAZA", "category": "CONFLICT", "headline": "Israel approves force to disarm Hamas", "caption": "Security cabinet backs deployment to Gaza."},
-    {"region": "IRAN", "category": "CONFLICT", "headline": "Iran: US drone hit fishing boat", "caption": "Reuters: boat struck off Sirik; two rescued."},
+    {"region": "ISRAEL", "category": "POLITICS", "headline": "Netanyahu unity talks end without deal", "caption": "AP: unity government fizzles"},
+    {"region": "SAUDI ARABIA", "category": "CONFLICT", "headline": "Pakistan sends troops to Saudi Arabia", "caption": "AP: troops after Houthi attacks"},
+    {"region": "GULF", "category": "CONFLICT", "headline": "US destroys IRGC sea drone in Hormuz", "caption": "Drone laying mines in sea lane"},
+    {"region": "GAZA", "category": "CONFLICT", "headline": "Israel approves force to disarm Hamas", "caption": "Cabinet backs Gaza deployment"},
+    {"region": "IRAN", "category": "CONFLICT", "headline": "Iran: US drone hit fishing boat", "caption": "Reuters: boat struck off Sirik"},
     {"region": "GULF", "category": "CONFLICT", "headline": "Tanker ablaze in Hormuz mine strike", "caption": "Al Jazeera: tanker caught fire east of strait."},
-    {"region": "US", "category": "POLITICS", "headline": "Congress faces Dec 11 funding deadline", "caption": "Lawmakers must pass funding to avert lapse."},
+    {"region": "US", "category": "POLITICS", "headline": "Congress faces Dec 11 funding deadline", "caption": "Lawmakers must pass funding"},
     {"region": "US", "category": "CLIMATE", "headline": "Storms snarl Thanksgiving travel", "caption": "AP: 4,300 delays; 3M+ screenings expected Sunday."},
-    {"region": "US", "category": "DISASTER", "headline": "5.0 quake off Los Angeles", "caption": "90+ aftershocks after offshore mainshock."},
-    {"region": "US", "category": "ECONOMY", "headline": "Black Friday online sales hit $13.1B", "caption": "Cyber Monday forecast a record $15.1B."},
-    {"region": "US", "category": "TECHNOLOGY", "headline": "Congress to press Nvidia CEO on chips", "caption": "Huang faces panels over chips reaching China."},
+    {"region": "US", "category": "DISASTER", "headline": "5.0 quake off Los Angeles", "caption": "90+ aftershocks after mainshock"},
+    {"region": "US", "category": "ECONOMY", "headline": "Black Friday online sales hit $13.1B", "caption": "Cyber Monday forecast: $15.1B"},
+    {"region": "US", "category": "TECHNOLOGY", "headline": "Congress to press Nvidia CEO on chips", "caption": "Huang faces panels over chips"},
     {"region": "US", "category": "ECONOMY", "headline": "Trump crypto token loses half its value", "caption": "Flagship token sinks amid backer attacks."},
     {"region": "US", "category": "CULTURE", "headline": "Hunger Games tops box office", "caption": "Sunrise on the Reaping leads with $56.8M."},
     {"region": "US", "category": "CULTURE", "headline": "Mike Love of Beach Boys dies at 85", "caption": "Co-founded the Beach Boys in 1961."},
-    {"region": "ECUADOR", "category": "CLIMATE", "headline": "El Nino floods swamp Ecuador and Peru", "caption": "34 dead in Ecuador since August; rivers burst."},
-    {"region": "FALKLANDS", "category": "POLITICS", "headline": "Tribunal rejects bid to halt oil project", "caption": "Sea Lion project off Falklands can proceed."},
-    {"region": "DR CONGO", "category": "HEALTH", "headline": "Ebola deaths pass 6,000 in DR Congo", "caption": "6,025 dead, 12,254 infections confirmed."},
-    {"region": "PAKISTAN", "category": "SPACE", "headline": "Pakistan astronaut returns from space", "caption": "Zeeshan Ali back after stay on Tiangong."},
-    {"region": "TAIWAN", "category": "POLITICS", "headline": "Ruling party gains in Taiwan vote", "caption": "DPP wins 10 of 22 races in local vote."},
-    {"region": "PHILIPPINES", "category": "POLITICS", "headline": "Duterte ICC trial opens in The Hague", "caption": "Ex-president faces ICC trial."},
+    {"region": "ECUADOR", "category": "CLIMATE", "headline": "El Nino floods swamp Ecuador and Peru", "caption": "34 dead in Ecuador since August"},
+    {"region": "FALKLANDS", "category": "POLITICS", "headline": "Tribunal rejects bid to halt oil project", "caption": "Sea Lion project can proceed"},
+    {"region": "DR CONGO", "category": "HEALTH", "headline": "Ebola deaths pass 6,000 in DR Congo", "caption": "6,025 dead, 12,254 infections"},
+    {"region": "PAKISTAN", "category": "SPACE", "headline": "Pakistan astronaut returns from space", "caption": "Zeeshan Ali back from Tiangong"},
+    {"region": "TAIWAN", "category": "POLITICS", "headline": "Ruling party gains in Taiwan vote", "caption": "DPP wins 10 of 22 local races"},
+    {"region": "PHILIPPINES", "category": "POLITICS", "headline": "Duterte ICC trial opens in The Hague", "caption": "Ex-president faces ICC trial"},
     {"region": "AUSTRALIA", "category": "ECONOMY", "headline": "ASX closes higher on miners, tech", "caption": "AI optimism lifts Australian shares."},
     {"region": "ENERGY", "category": "ECONOMY", "headline": "OPEC+ delays capacity decision", "caption": "Members put off contentious capacity call."},
     {"region": "TECH", "category": "TECHNOLOGY", "headline": "iPod Nano finally runs iOS", "caption": "7th-gen Nano runs iOS and classic apps."},
-    {"region": "GAMING", "category": "CULTURE", "headline": "GTA 6 praised for visual fidelity", "caption": "Eurogamer hails visual beauty and scale."},
-    {"region": "ENGLAND", "category": "SPORT", "headline": "Man City denied by VAR at Arsenal", "caption": "Sky: shocking handball call in thriller."},
+    {"region": "GAMING", "category": "CULTURE", "headline": "GTA 6 praised for visual fidelity", "caption": "Eurogamer hails beauty, scale"},
+    {"region": "ENGLAND", "category": "SPORT", "headline": "Man City denied by VAR at Arsenal", "caption": "Sky: shocking handball call"},
 ]
 
 # =====================================================================
@@ -120,81 +120,79 @@ CATEGORY_COLORS = {
 DEFAULT_ACCENT = (70, 90, 120)
 
 # =====================================================================
-# 5x7 bitmap font ('#' = pixel). Text is rendered upper-case.
+# 8x8 bitmap font ('#' = pixel), glyphs from the public-domain
+# font8x8_basic set (dhepper/font8x8). Text is rendered upper-case.
 # =====================================================================
 
 FONT = {
-    "A": [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
-    "B": ["####.", "#...#", "#...#", "####.", "#...#", "#...#", "####."],
-    "C": [".####", "#....", "#....", "#....", "#....", "#....", ".####"],
-    "D": ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."],
-    "E": ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
-    "F": ["#####", "#....", "#....", "####.", "#....", "#....", "#...."],
-    "G": [".####", "#....", "#....", "#.###", "#...#", "#...#", ".###."],
-    "H": ["#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
-    "I": ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"],
-    "J": ["...##", "....#", "....#", "....#", "....#", "#...#", ".###."],
-    "K": ["#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#"],
-    "L": ["#....", "#....", "#....", "#....", "#....", "#....", "#####"],
-    "M": ["#...#", "##.##", "#.#.#", "#.#.#", "#...#", "#...#", "#...#"],
-    "N": ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"],
-    "O": [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
-    "P": ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."],
-    "Q": [".###.", "#...#", "#...#", "#...#", "#.#.#", "#..#.", ".##.#"],
-    "R": ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"],
-    "S": [".####", "#....", "#....", ".###.", "....#", "....#", "####."],
-    "T": ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
-    "U": ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
-    "V": ["#...#", "#...#", "#...#", "#...#", "#...#", ".#.#.", "..#.."],
-    "W": ["#...#", "#...#", "#...#", "#.#.#", "#.#.#", "##.##", "#...#"],
-    "X": ["#...#", ".#.#.", "..#..", "..#..", "..#..", ".#.#.", "#...#"],
-    "Y": ["#...#", "#...#", ".#.#.", "..#..", "..#..", "..#..", "..#.."],
-    "Z": ["#####", "....#", "...#.", "..#..", ".#...", "#....", "#####"],
-    "0": [".###.", "#..##", "#.#.#", "##..#", "#...#", "#...#", ".###."],
-    "1": ["..#..", ".##..", "..#..", "..#..", "..#..", "..#..", "#####"],
-    "2": [".###.", "#...#", "....#", "...#.", "..#..", ".#...", "#####"],
-    "3": ["#####", "...#.", "..#..", "...#.", "....#", "#...#", ".###."],
-    "4": ["...#.", "..##.", ".#.#.", "#..#.", "#####", "...#.", "...#."],
-    "5": ["#####", "#....", "####.", "....#", "....#", "#...#", ".###."],
-    "6": ["..#..", ".#...", "#....", "####.", "#...#", "#...#", ".###."],
-    "7": ["#####", "....#", "...#.", "..#..", "..#..", "..#..", "..#.."],
-    "8": [".###.", "#...#", "#...#", ".###.", "#...#", "#...#", ".###."],
-    "9": [".###.", "#...#", "#...#", ".####", "....#", "...#.", "..#.."],
-    " ": [".....", ".....", ".....", ".....", ".....", ".....", "....."],
-    ".": [".....", ".....", ".....", ".....", ".....", ".....", "..#.."],
-    ",": [".....", ".....", ".....", ".....", ".....", "..#..", ".#..."],
-    ":": [".....", "..#..", "..#..", ".....", "..#..", "..#..", "....."],
-    ";": [".....", "..#..", "..#..", ".....", "..#..", "..#..", ".#..."],
-    "!": ["..#..", "..#..", "..#..", "..#..", "..#..", ".....", "..#.."],
-    "?": [".###.", "#...#", "....#", "..##.", "..#..", ".....", "..#.."],
-    "-": [".....", ".....", ".....", "#####", ".....", ".....", "....."],
-    "/": ["....#", "....#", "...#.", "..#..", ".#...", "#....", "#...."],
-    "(": ["...#.", "..#..", ".#...", ".#...", ".#...", "..#..", "...#."],
-    ")": [".#...", "..#..", "...#.", "...#.", "...#.", "..#..", ".#..."],
-    "'": ["..#..", "..#..", ".#...", ".....", ".....", ".....", "....."],
-    '"': [".#.#.", ".#.#.", ".....", ".....", ".....", ".....", "....."],
-    "%": ["##..#", "##.#.", "...#.", "..#..", ".#...", ".#.##", "#..##"],
-    "&": [".##..", "#..#.", "#.#..", ".#...", "#.#.#", "#..#.", ".##.#"],
-    "+": [".....", "..#..", "..#..", "#####", "..#..", "..#..", "....."],
-    "=": [".....", ".....", "#####", ".....", "#####", ".....", "....."],
-    "<": ["...#.", "..#..", ".#...", "#....", ".#...", "..#..", "...#."],
-    ">": [".#...", "..#..", "...#.", "....#", "...#.", "..#..", ".#..."],
-    "*": [".....", "#.#.#", ".###.", "#####", ".###.", "#.#.#", "....."],
-    "$": ["..#..", ".####", "#.#..", ".###.", "..#.#", "####.", "..#.."],
-    "#": [".#.#.", ".#.#.", "#####", ".#.#.", "#####", ".#.#.", ".#.#."],
-    "_": [".....", ".....", ".....", ".....", ".....", ".....", "#####"],
-    "|": ["..#..", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
-    "•": [".....", ".....", ".###.", ".###.", ".###.", ".....", "....."],
+    " ": ['        ', '        ', '        ', '        ', '        ', '        ', '        ', '        '],
+    "!": ['   ##   ', '  ####  ', '  ####  ', '   ##   ', '   ##   ', '        ', '   ##   ', '        '],
+    '"': [' ## ##  ', ' ## ##  ', '        ', '        ', '        ', '        ', '        ', '        '],
+    "#": [' ## ##  ', ' ## ##  ', '####### ', ' ## ##  ', '####### ', ' ## ##  ', ' ## ##  ', '        '],
+    "$": ['  ##    ', ' #####  ', '##      ', ' ####   ', '    ##  ', '#####   ', '  ##    ', '        '],
+    "%": ['        ', '##   ## ', '##  ##  ', '   ##   ', '  ##    ', ' ##  ## ', '##   ## ', '        '],
+    "&": ['  ###   ', ' ## ##  ', '  ###   ', ' ### ## ', '## ###  ', '##  ##  ', ' ### ## ', '        '],
+    "'": [' ##     ', ' ##     ', '##      ', '        ', '        ', '        ', '        ', '        '],
+    "(": ['   ##   ', '  ##    ', ' ##     ', ' ##     ', ' ##     ', '  ##    ', '   ##   ', '        '],
+    ")": [' ##     ', '  ##    ', '   ##   ', '   ##   ', '   ##   ', '  ##    ', ' ##     ', '        '],
+    "*": ['        ', ' ##  ## ', '  ####  ', '########', '  ####  ', ' ##  ## ', '        ', '        '],
+    "+": ['        ', '  ##    ', '  ##    ', '######  ', '  ##    ', '  ##    ', '        ', '        '],
+    ",": ['        ', '        ', '        ', '        ', '        ', '  ##    ', '  ##    ', ' ##     '],
+    "-": ['        ', '        ', '        ', '######  ', '        ', '        ', '        ', '        '],
+    ".": ['        ', '        ', '        ', '        ', '        ', '  ##    ', '  ##    ', '        '],
+    "/": ['     ## ', '    ##  ', '   ##   ', '  ##    ', ' ##     ', '##      ', '#       ', '        '],
+    "0": [' #####  ', '##   ## ', '##  ### ', '## #### ', '#### ## ', '###  ## ', ' #####  ', '        '],
+    "1": ['  ##    ', ' ###    ', '  ##    ', '  ##    ', '  ##    ', '  ##    ', '######  ', '        '],
+    "2": [' ####   ', '##  ##  ', '    ##  ', '  ###   ', ' ##     ', '##  ##  ', '######  ', '        '],
+    "3": [' ####   ', '##  ##  ', '    ##  ', '  ###   ', '    ##  ', '##  ##  ', ' ####   ', '        '],
+    "4": ['   ###  ', '  ####  ', ' ## ##  ', '##  ##  ', '####### ', '    ##  ', '   #### ', '        '],
+    "5": ['######  ', '##      ', '#####   ', '    ##  ', '    ##  ', '##  ##  ', ' ####   ', '        '],
+    "6": ['  ###   ', ' ##     ', '##      ', '#####   ', '##  ##  ', '##  ##  ', ' ####   ', '        '],
+    "7": ['######  ', '##  ##  ', '    ##  ', '   ##   ', '  ##    ', '  ##    ', '  ##    ', '        '],
+    "8": [' ####   ', '##  ##  ', '##  ##  ', ' ####   ', '##  ##  ', '##  ##  ', ' ####   ', '        '],
+    "9": [' ####   ', '##  ##  ', '##  ##  ', ' #####  ', '    ##  ', '   ##   ', ' ###    ', '        '],
+    ":": ['        ', '  ##    ', '  ##    ', '        ', '        ', '  ##    ', '  ##    ', '        '],
+    ";": ['        ', '  ##    ', '  ##    ', '        ', '        ', '  ##    ', '  ##    ', ' ##     '],
+    "<": ['   ##   ', '  ##    ', ' ##     ', '##      ', ' ##     ', '  ##    ', '   ##   ', '        '],
+    "=": ['        ', '        ', '######  ', '        ', '        ', '######  ', '        ', '        '],
+    ">": [' ##     ', '  ##    ', '   ##   ', '    ##  ', '   ##   ', '  ##    ', ' ##     ', '        '],
+    "?": [' ####   ', '##  ##  ', '    ##  ', '   ##   ', '  ##    ', '        ', '  ##    ', '        '],
+    "@": [' #####  ', '##   ## ', '## #### ', '## #### ', '## #### ', '##      ', ' ####   ', '        '],
+    "A": ['  ##    ', ' ####   ', '##  ##  ', '##  ##  ', '######  ', '##  ##  ', '##  ##  ', '        '],
+    "B": ['######  ', ' ##  ## ', ' ##  ## ', ' #####  ', ' ##  ## ', ' ##  ## ', '######  ', '        '],
+    "C": ['  ####  ', ' ##  ## ', '##      ', '##      ', '##      ', ' ##  ## ', '  ####  ', '        '],
+    "D": ['#####   ', ' ## ##  ', ' ##  ## ', ' ##  ## ', ' ##  ## ', ' ## ##  ', '#####   ', '        '],
+    "E": ['####### ', ' ##   # ', ' ## #   ', ' ####   ', ' ## #   ', ' ##   # ', '####### ', '        '],
+    "F": ['####### ', ' ##   # ', ' ## #   ', ' ####   ', ' ## #   ', ' ##     ', '####    ', '        '],
+    "G": ['  ####  ', ' ##  ## ', '##      ', '##      ', '##  ### ', ' ##  ## ', '  ##### ', '        '],
+    "H": ['##  ##  ', '##  ##  ', '##  ##  ', '######  ', '##  ##  ', '##  ##  ', '##  ##  ', '        '],
+    "I": [' ####   ', '  ##    ', '  ##    ', '  ##    ', '  ##    ', '  ##    ', ' ####   ', '        '],
+    "J": ['   #### ', '    ##  ', '    ##  ', '    ##  ', '##  ##  ', '##  ##  ', ' ####   ', '        '],
+    "K": ['###  ## ', ' ##  ## ', ' ## ##  ', ' ####   ', ' ## ##  ', ' ##  ## ', '###  ## ', '        '],
+    "L": ['####    ', ' ##     ', ' ##     ', ' ##     ', ' ##   # ', ' ##  ## ', '####### ', '        '],
+    "M": ['##   ## ', '### ### ', '####### ', '####### ', '## # ## ', '##   ## ', '##   ## ', '        '],
+    "N": ['##   ## ', '###  ## ', '#### ## ', '## #### ', '##  ### ', '##   ## ', '##   ## ', '        '],
+    "O": ['  ###   ', ' ## ##  ', '##   ## ', '##   ## ', '##   ## ', ' ## ##  ', '  ###   ', '        '],
+    "P": ['######  ', ' ##  ## ', ' ##  ## ', ' #####  ', ' ##     ', ' ##     ', '####    ', '        '],
+    "Q": [' ####   ', '##  ##  ', '##  ##  ', '##  ##  ', '## ###  ', ' ####   ', '   ###  ', '        '],
+    "R": ['######  ', ' ##  ## ', ' ##  ## ', ' #####  ', ' ## ##  ', ' ##  ## ', '###  ## ', '        '],
+    "S": [' ####   ', '##  ##  ', '###     ', ' ###    ', '   ###  ', '##  ##  ', ' ####   ', '        '],
+    "T": ['######  ', '# ## #  ', '  ##    ', '  ##    ', '  ##    ', '  ##    ', ' ####   ', '        '],
+    "U": ['##  ##  ', '##  ##  ', '##  ##  ', '##  ##  ', '##  ##  ', '##  ##  ', '######  ', '        '],
+    "V": ['##  ##  ', '##  ##  ', '##  ##  ', '##  ##  ', '##  ##  ', ' ####   ', '  ##    ', '        '],
+    "W": ['##   ## ', '##   ## ', '##   ## ', '## # ## ', '####### ', '### ### ', '##   ## ', '        '],
+    "X": ['##   ## ', '##   ## ', ' ## ##  ', '  ###   ', '  ###   ', ' ## ##  ', '##   ## ', '        '],
+    "Y": ['##  ##  ', '##  ##  ', '##  ##  ', ' ####   ', '  ##    ', '  ##    ', ' ####   ', '        '],
+    "Z": ['####### ', '##   ## ', '#   ##  ', '   ##   ', '  ##  # ', ' ##  ## ', '####### ', '        '],
+    "[": [' ####   ', ' ##     ', ' ##     ', ' ##     ', ' ##     ', ' ##     ', ' ####   ', '        '],
+    '\\': ['##      ', ' ##     ', '  ##    ', '   ##   ', '    ##  ', '     ## ', '      # ', '        '],
+    "]": [' ####   ', '   ##   ', '   ##   ', '   ##   ', '   ##   ', '   ##   ', ' ####   ', '        '],
+    "^": ['   #    ', '  ###   ', ' ## ##  ', '##   ## ', '        ', '        ', '        ', '        '],
+    "_": ['        ', '        ', '        ', '        ', '        ', '        ', '        ', '########'],
 }
-FONT["—"] = FONT["-"]
-FONT["–"] = FONT["-"]
-FONT["‘"] = FONT["'"]
-FONT["’"] = FONT["'"]
-FONT["“"] = FONT['"']
-FONT["”"] = FONT['"']
 
-GLYPH_W, GLYPH_H = 5, 7
-CHAR_ADVANCE = 6  # glyph width + 1px tracking, in font units
+GLYPH_W, GLYPH_H = 8, 8
+CHAR_ADVANCE = 9  # glyph width + 1px tracking, in font units
 
 
 # =====================================================================
@@ -496,16 +494,16 @@ def render():
 
     # --- top rule + date line ---------------------------------------
     cv.fill_rect(0, 0, WIDTH, 12, RED)
-    draw_text(cv, margin, 30, "SUNDAY 29 NOVEMBER 2026", 3, GOLD, bold=True)
+    draw_text(cv, margin, 30, "SUNDAY 29 NOVEMBER 2026", 2, GOLD, bold=True)
     edition = "DAILY BRIEFING"
-    draw_text(cv, WIDTH - margin - text_width(edition, 3), 30, edition, 3, WHITE)
+    draw_text(cv, WIDTH - margin - text_width(edition, 2), 30, edition, 2, WHITE)
 
     # --- masthead ----------------------------------------------------
     y = 74
-    draw_text_centered(cv, WIDTH // 2, y, MASTHEAD, 7, WHITE, bold=True)
-    y += GLYPH_H * 7 + 14
+    draw_text_centered(cv, WIDTH // 2, y, MASTHEAD, 5, WHITE, bold=True)
+    y += GLYPH_H * 5 + 14
     subtitle = "21 STORIES - 17 REGIONS - ONE DAY OF WORLD NEWS"
-    sub_scale = 3
+    sub_scale = 2
     sub_w = text_width(subtitle, sub_scale)
     rule_y = y + (GLYPH_H * sub_scale) // 2
     cv.fill_rect(margin, rule_y, (WIDTH - sub_w) // 2 - margin - 20, 3, GOLD)
@@ -525,16 +523,16 @@ def render():
     hx = margin + 26
     hy = y + 26
     tag = "TOP STORY - " + HERO["region"] + " - 29 NOV"
-    pill_w = text_width(tag, 3) + 30
+    pill_w = text_width(tag, 2) + 30
     cv.rounded_rect(hx, hy, pill_w, 42, 21, RED)
-    draw_text(cv, hx + 15, hy + (42 - GLYPH_H * 3) // 2, tag, 3, WHITE, bold=True)
+    draw_text(cv, hx + 15, hy + (42 - GLYPH_H * 2) // 2, tag, 2, WHITE, bold=True)
     icon_fn = ICONS.get(HERO["category"].upper(), icon_globe)
     icon_fn(cv, WIDTH - margin - 26 - 64, hy - 10, 64, accent)
     hy += 56
-    hy = draw_wrapped(cv, hx, hy, HERO["headline"], 4, INK,
+    hy = draw_wrapped(cv, hx, hy, HERO["headline"], 3, INK,
                       WIDTH - 2 * margin - 52, line_gap=6, bold=True, max_lines=2)
     hy += 6
-    draw_wrapped(cv, hx, hy, HERO["caption"], 3, MUTED,
+    draw_wrapped(cv, hx, hy, HERO["caption"], 2, MUTED,
                  WIDTH - 2 * margin - 52, line_gap=5, max_lines=1)
     y += hero_h + 16
 
@@ -574,7 +572,7 @@ def render():
         ty += GLYPH_H * 2 + 5
 
         # headline (bold scale 3, up to 2 lines)
-        ty = draw_wrapped(cv, inner_x, ty, item["headline"], 3, INK,
+        ty = draw_wrapped(cv, inner_x, ty, item["headline"], 2, INK,
                           inner_w, line_gap=3, bold=True, max_lines=2)
         ty += 3
         # caption (scale 2, 1 line)
@@ -585,9 +583,9 @@ def render():
     ticker_y = HEIGHT - 96
     cv.fill_rect(0, ticker_y, WIDTH, 46, RED)
     label = "29 NOV 2026"
-    cv.fill_rect(margin - 10, ticker_y + 4, text_width(label, 4) + 24, 38, WHITE)
-    draw_text(cv, margin + 2, ticker_y + 4 + (38 - GLYPH_H * 4) // 2, label, 4, RED, bold=True)
-    tick_x = margin + text_width(label, 4) + 40
+    cv.fill_rect(margin - 10, ticker_y + 4, text_width(label, 3) + 24, 38, WHITE)
+    draw_text(cv, margin + 2, ticker_y + 4 + (38 - GLYPH_H * 3) // 2, label, 3, RED, bold=True)
+    tick_x = margin + text_width(label, 3) + 40
     tick_scale = 2
     tick_text = "SPAIN ELECTION - EBOLA IN CONGO - LA QUAKE - BLACK FRIDAY $13.1B - PAKISTAN TROOPS TO SAUDI - NVIDIA HEARINGS"
     while text_width(tick_text, tick_scale) > WIDTH - tick_x - margin and len(tick_text) > 4:
@@ -598,7 +596,7 @@ def render():
 
     # --- footer -------------------------------------------------------
     foot_y = ticker_y + 46 + 12
-    sources = "SOURCES: BBC - AP - REUTERS - WASHINGTON POST - AL JAZEERA - NBC - SKY - TIMES"
+    sources = "SOURCES: BBC - AP - REUTERS - AL JAZEERA - SKY - TIMES"
     draw_text_centered(cv, WIDTH // 2, foot_y, sources, 2, (150, 170, 205))
 
     return cv
